@@ -1,6 +1,6 @@
 import React from "react";
 import "../auth.form.scss";
-import { useNavigate, Link } from "react-router";
+import { Link } from "react-router";
 
 const Login = () => {
   const handleSubmit = (e) => {
@@ -8,34 +8,94 @@ const Login = () => {
   };
 
   return (
-    <main>
-      <div className="form-container">
-        <h1>Login Form</h1>
-        <form onSubmit={handleSubmit}>
-          <div className="input-group">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Enter your email"
-            />
+    <main className="auth-page">
+      <section className="login-visual" aria-label="Creative AI workspace">
+        <Link className="login-brand" to="/login" aria-label="Imagine home">
+          <span className="brand-mark" aria-hidden="true">
+            ✦
+          </span>
+          <span>imagine</span>
+        </Link>
+
+        <div className="visual-copy">
+          <span className="eyebrow">YOUR CREATIVE SPACE</span>
+          <h1>
+            Big ideas
+            <br />
+            start <span>here.</span>
+          </h1>
+          <p>
+            Make room for inspiration. Pick up where you left off and bring
+            your next idea to life.
+          </p>
+        </div>
+
+        <div className="artwork" aria-hidden="true">
+          <div className="art-orbit orbit-one" />
+          <div className="art-orbit orbit-two" />
+          <div className="art-glow" />
+          <div className="art-spark spark-one">✦</div>
+          <div className="art-spark spark-two">✧</div>
+          <div className="art-spark spark-three">✦</div>
+        </div>
+
+        <div className="visual-footer">
+          <span className="footer-dot" />
+          <span>A little inspiration goes a long way.</span>
+        </div>
+      </section>
+
+      <section className="login-content">
+        <div className="login-card">
+          <div className="mobile-brand">
+            <span className="brand-mark" aria-hidden="true">
+              ✦
+            </span>
+            <span>imagine</span>
           </div>
-          <div className="input-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Enter your Password"
-            />
+          <span className="eyebrow">WELCOME BACK</span>
+          <h2>Sign in to your account</h2>
+          <p className="login-intro">
+            Good to see you again. Let’s get back to creating.
+          </p>
+
+          <form onSubmit={handleSubmit}>
+            <div className="input-group">
+              <label htmlFor="email">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+              />
+            </div>
+            <div className="input-group">
+              <label htmlFor="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autoComplete="current-password"
+                required
+              />
+            </div>
+            <button className="login-submit" type="submit">
+              Sign in <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p className="signup-prompt">
+            New to imagine? <Link to="/register">Create an account</Link>
+          </p>
+          <div className="login-security">
+            <span aria-hidden="true">✧</span> Your ideas are right where you
+            left them.
           </div>
-          <button className="button primary-button">Login</button>
-        </form>
-        <p>
-          Don't have an account? <Link to={"/register"}>Register</Link>
-        </p>
-      </div>
+        </div>
+      </section>
     </main>
   );
 };
