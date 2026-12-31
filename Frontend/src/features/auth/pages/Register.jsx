@@ -1,11 +1,25 @@
-import React from "react";
+import React, { useState } from "react";
 import "../auth.form.scss";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth.js";
 
 const Register = () => {
+  const { loading, handleRegister } = useAuth();
+  const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Handle registration logic here
+    handleRegister(username, email, password);
+    navigate("/login");
   };
+
+  if (loading) {
+    return <main>Loading...</main>;
+  }
 
   return (
     <main className="auth-page">
@@ -62,6 +76,7 @@ const Register = () => {
             <div className="input-group">
               <label htmlFor="username">Your name</label>
               <input
+                onchange={(e) => setUsername(e.target.value)}
                 type="text"
                 id="username"
                 name="username"
@@ -73,6 +88,7 @@ const Register = () => {
             <div className="input-group">
               <label htmlFor="email">Email address</label>
               <input
+                onchange={(e) => setEmail(e.target.value)}
                 type="email"
                 id="email"
                 name="email"
@@ -84,6 +100,7 @@ const Register = () => {
             <div className="input-group">
               <label htmlFor="password">Create a password</label>
               <input
+                onchange={(e) => setPassword(e.target.value)}
                 type="password"
                 id="password"
                 name="password"
