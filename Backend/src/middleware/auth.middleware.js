@@ -5,7 +5,7 @@ async function authUser(req, res, next) {
   const token = req.cookies.token;
 
   if (!token) {
-    return res.status(401)({
+    return res.status(401).json({
       message: "Token not provided.",
     });
   }
@@ -15,7 +15,7 @@ async function authUser(req, res, next) {
   });
 
   if (isTokenBlacklisted) {
-    return res.status(401)({
+    return res.status(401).json({
       message: "Token is blacklisted. Please login again",
     });
   }
