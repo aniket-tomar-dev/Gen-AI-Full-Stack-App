@@ -10,10 +10,11 @@ export const useAuth = () => {
     setLoading(true);
 
     try {
-      const data = await login(email, password);
+      const data = await login({ email, password });
       setUser(data.user);
+      return true;
     } catch (error) {
-      console.error("Login error:", error);
+      return error.response?.data?.message || "Unable to sign in. Please try again.";
     } finally {
       setLoading(false);
     }
@@ -23,10 +24,11 @@ export const useAuth = () => {
     setLoading(true);
 
     try {
-      const data = await register(username, email, password);
+      const data = await register({ username, email, password });
       setUser(data.user);
+      return true;
     } catch (error) {
-      console.error("Register error:", error);
+      return error.response?.data?.message || "Unable to create your account.";
     } finally {
       setLoading(false);
     }
@@ -35,7 +37,7 @@ export const useAuth = () => {
   const handleLogout = async () => {
     setLoading(true);
     try {
-      const data = await logout();
+      await logout();
       setUser(null);
     } catch (error) {
       console.error("Logout error:", error);
@@ -46,12 +48,20 @@ export const useAuth = () => {
 
   useEffect(() => {
     const getAndSetUser = async () => {
-      const data = await getMe();
-      setUser(data.user);
-      setLoading(false);
+      try {
+        const data = await getMe();
+        setUser(data.user);
+      } catch (error) {
+        setUser(null);
+        if (error.response?.status !== 401) {
+          console.error("Could not verify the current session:", error);
+        }
+      } finally {
+        setLoading(false);
+      }
     };
     getAndSetUser();
-  }, []);
+  }, [setLoading, setUser]);
 
   return { user, loading, handleLogin, handleRegister, handleLogout };
 };
