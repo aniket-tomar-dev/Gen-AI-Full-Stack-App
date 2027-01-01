@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../auth.form.scss";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
@@ -9,11 +9,17 @@ const Login = () => {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await handleLogin(email, password);
-    navigate("/");
+    setError("");
+    const result = await handleLogin(email, password);
+    if (result === true) {
+      navigate("/");
+    } else {
+      setError(result);
+    }
   };
 
   if (loading) {
@@ -101,6 +107,11 @@ const Login = () => {
                 required
               />
             </div>
+            {error && (
+              <p className="auth-error" role="alert">
+                {error}
+              </p>
+            )}
             <button className="login-submit" type="submit">
               Sign in <span aria-hidden="true">→</span>
             </button>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../auth.form.scss";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
@@ -9,12 +9,17 @@ const Register = () => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Handle registration logic here
-    handleRegister(username, email, password);
-    navigate("/login");
+    setError("");
+    const result = await handleRegister(username, email, password);
+    if (result === true) {
+      navigate("/");
+    } else {
+      setError(result);
+    }
   };
 
   if (loading) {
@@ -76,7 +81,7 @@ const Register = () => {
             <div className="input-group">
               <label htmlFor="username">Your name</label>
               <input
-                onchange={(e) => setUsername(e.target.value)}
+                onChange={(e) => setUsername(e.target.value)}
                 type="text"
                 id="username"
                 name="username"
@@ -88,7 +93,7 @@ const Register = () => {
             <div className="input-group">
               <label htmlFor="email">Email address</label>
               <input
-                onchange={(e) => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
                 type="email"
                 id="email"
                 name="email"
@@ -100,7 +105,7 @@ const Register = () => {
             <div className="input-group">
               <label htmlFor="password">Create a password</label>
               <input
-                onchange={(e) => setPassword(e.target.value)}
+                onChange={(e) => setPassword(e.target.value)}
                 type="password"
                 id="password"
                 name="password"
@@ -109,6 +114,11 @@ const Register = () => {
                 required
               />
             </div>
+            {error && (
+              <p className="auth-error" role="alert">
+                {error}
+              </p>
+            )}
             <button className="login-submit" type="submit">
               Create account <span aria-hidden="true">→</span>
             </button>
